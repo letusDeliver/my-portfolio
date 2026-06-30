@@ -168,3 +168,34 @@
     transform: translateY(-8px) rotate(-45deg);
   }
 }
+
+@media screen and (min-width: 320px) and (max-width: 475px) {
+  .navbar {
+    left: 30%;
+    width: 69%;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1469px) {
+  .navbar {
+    left: auto;
+    width: auto;
+  }
+
+  .nav-menu{
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+}
+
+@media screen and (min-width: 958px) and (max-width: 1469px) {
+  .navbar {
+    left: 20%;
+    width: auto;
+  }
+
+  .nav-menu{
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+}
