@@ -1,0 +1,30 @@
+<!-- Ambient background glow elements -->
+<div class="bg-glow bg-glow-primary"></div>
+<div class="bg-glow bg-glow-secondary"></div>
+
+<!-- Header / Navigation -->
+<app-navbar [currentTheme]="theme()" (toggleTheme)="toggleTheme()"></app-navbar>
+
+<!-- Main Portal Layout -->
+<main class="container">
+  <!-- Hero banner -->
+  <app-hero></app-hero>
+  
+  <!-- About details -->
+  <app-about></app-about>
+  
+  <!-- Technical Skills grid -->
+  <app-skills></app-skills>
+  
+  <!-- Vertical experience timeline -->
+  <app-experience></app-experience>
+  
+  <!-- Interactive Showcases (Signals, RxJS, Dynamic Forms) -->
+  <app-showcase></app-showcase>
+  
+  <!-- Reactive Contact Form -->
+  <app-contact></app-contact>
+</main>
+
+<!-- Footer links -->
+<app-footer></app-footer>

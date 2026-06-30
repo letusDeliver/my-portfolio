@@ -1,0 +1,36 @@
+<section id="experience" class="experience-section">
+  <div class="section-header">
+    <span class="section-subtitle">My Career Path</span>
+    <h2 class="section-title">Professional Experience</h2>
+  </div>
+
+  <div class="timeline-container">
+    <div class="timeline-line"></div>
+    
+    <div *ngFor="let job of jobs; let i = index" class="timeline-item">
+      <!-- Dot on the timeline -->
+      <div class="timeline-dot">
+        <div class="timeline-dot-inner"></div>
+      </div>
+      
+      <!-- Experience content card -->
+      <div class="timeline-content glass-card animate-fade-in-up">
+        <div class="timeline-header">
+          <div>
+            <h3 class="role-title">{{ job.role }}</h3>
+            <h4 class="company-name">{{ job.company }}</h4>
+          </div>
+          <span class="job-period">{{ job.period }}</span>
+        </div>
+        
+        <ul class="job-points">
+          <li *ngFor="let point of job.points">{{ point }}</li>
+        </ul>
+        
+        <div class="job-tags">
+          <span *ngFor="let tag of job.tags" class="job-tag">{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

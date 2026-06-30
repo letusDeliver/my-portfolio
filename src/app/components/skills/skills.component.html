@@ -1,0 +1,56 @@
+<section id="skills" class="skills-section">
+  <div class="section-header">
+    <span class="section-subtitle">My Stack</span>
+    <h2 class="section-title">Technical Expertise</h2>
+  </div>
+
+  <div class="skills-controls">
+    <!-- Search Bar -->
+    <div class="search-box-wrapper glass-card">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input 
+        type="text" 
+        [value]="searchQuery()" 
+        (input)="updateSearch($event)" 
+        placeholder="Search for skills, e.g. Signals, RxJS..."
+        class="search-input"
+        id="skill-search"
+      />
+    </div>
+
+    <!-- Category Pills -->
+    <div class="category-pills">
+      <button 
+        *ngFor="let cat of categories" 
+        (click)="setCategory(cat.id)"
+        class="category-pill"
+        [class.active]="selectedCategory() === cat.id">
+        {{ cat.label }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Skills Grid -->
+  <div class="skills-grid">
+    <div *ngFor="let skill of filteredSkills()" class="skill-card glass-card animate-fade-in-up">
+      <div class="skill-info">
+        <h3 class="skill-name">{{ skill.name }}</h3>
+        <span class="skill-badge" [class]="skill.level.toLowerCase()">{{ skill.level }}</span>
+      </div>
+      <div class="skill-bar-wrapper">
+        <div class="skill-bar-progress" [style.width]="skill.level === 'Expert' ? '95%' : skill.level === 'Advanced' ? '80%' : '60%'"></div>
+      </div>
+    </div>
+    
+    <div *ngIf="filteredSkills().length === 0" class="no-skills-found glass-card animate-fade-in-up">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="no-results-icon">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+      <p>No matching skills found for "{{ searchQuery() }}"</p>
+    </div>
+  </div>
+</section>
